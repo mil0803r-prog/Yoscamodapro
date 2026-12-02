@@ -42,15 +42,33 @@ window.YOSCA = {
   },
   "promo": {
     "activo": true,
-    "eyebrow": "Oferta de temporada",
+    "eyebrow": "Oferta por tiempo limitado",
     "titulo": "Llévate más, paga menos",
     "texto": "Arma tu pack de polos y ahorra en cada prenda.",
     "boton": "Ver packs",
     "foto": "img/foto-02.jpg"
   },
+  "destacado": {
+    "activo": true,
+    "eyebrow": "Moda de todos los días",
+    "titulo": "Viste mejor, siéntete segura",
+    "texto": "Polos de algodón 100% que combinan con todo y te acompañan en cada ocasión.",
+    "boton": "Ver la tienda",
+    "foto": "img/foto-03.jpg"
+  },
+  "opiniones": {
+    "activo": false,
+    "titulo": "Lo que dicen nuestras clientas",
+    "subtitulo": "Historias reales, clientas felices.",
+    "items": [
+      { "nombre": "", "texto": "", "estrellas": 5 },
+      { "nombre": "", "texto": "", "estrellas": 5 },
+      { "nombre": "", "texto": "", "estrellas": 5 }
+    ]
+  },
   "cierre": {
     "activo": true,
-    "titulo": "¿Lista para renovar tu clóset?",
+    "titulo": "Compra inteligente. Compra Yosca.",
     "texto": "Elige tus polos favoritos y te atendemos por WhatsApp.",
     "boton": "Comprar ahora"
   },

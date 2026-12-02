@@ -383,71 +383,134 @@ html.previa .revelar{opacity:1;transform:none}
    ========================================================= */
 html[data-tema="rose"] body{background:#fff}
 html[data-tema="rose"] .anuncio{background:var(--terracota)}
-html[data-tema="rose"] header{background:rgba(255,255,255,.97)}
-html[data-tema="rose"] .menu{gap:8px}
-html[data-tema="rose"] .menu a{padding:9px 18px;border-radius:999px;font-weight:500;transition:.25s}
+html[data-tema="rose"] header{background:#fff;border-bottom:1px solid var(--borde)}
+html[data-tema="rose"] .nav{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"env logo acc" "men men ver";height:auto;padding-top:12px;padding-bottom:12px;row-gap:10px;align-items:center}
+html[data-tema="rose"] .nav-envio{grid-area:env;display:flex;align-items:center;gap:10px;font-size:12px;line-height:1.25;color:var(--gris)}
+html[data-tema="rose"] .nav-envio svg{width:26px;height:26px;color:var(--terracota)}
+html[data-tema="rose"] .nav-envio b{display:block;color:var(--tinta);font-weight:500}.nav-envio small{font-size:11px}
+html[data-tema="rose"] .logo{grid-area:logo;text-align:center;color:var(--terracota)}
+html[data-tema="rose"] .acciones{grid-area:acc;justify-self:end}
+html[data-tema="rose"] .menu{grid-area:men;justify-self:center;gap:6px}
+html[data-tema="rose"] .menu a{padding:8px 20px;border-radius:999px;font-weight:500;font-size:13px;transition:.25s}
 html[data-tema="rose"] .menu a::after{display:none}
+html[data-tema="rose"] .menu a:first-child{background:var(--terracota);color:#fff}
 html[data-tema="rose"] .menu a:hover{background:var(--crema);color:var(--terracota)}
-html[data-tema="rose"] .btn-ver{background:var(--terracota);color:#fff;padding:11px 24px;border-radius:999px;font-size:13px;font-weight:500;letter-spacing:.5px;transition:.25s}
+html[data-tema="rose"] .menu a:first-child:hover{background:var(--cafe);color:#fff}
+html[data-tema="rose"] .btn-ver{grid-area:ver;justify-self:end;background:var(--terracota);color:#fff;padding:9px 22px;border-radius:999px;font-size:13px;font-weight:500;transition:.25s;white-space:nowrap}
 html[data-tema="rose"] .btn-ver:hover{background:var(--cafe)}
 html[data-tema="rose"] .contador{background:var(--acento)}
-html[data-tema="rose"] .btn{border-radius:999px}
+html[data-tema="rose"] .btn{border-radius:999px;text-transform:none;letter-spacing:.3px;font-size:14px;padding:13px 28px}
 html[data-tema="rose"] .btn-oscuro{background:var(--terracota)}.btn-oscuro:hover{background:var(--cafe)}
 html[data-tema="rose"] .btn-claro{border-color:var(--terracota);color:var(--terracota)}.btn-claro:hover{background:var(--terracota);color:#fff}
-html[data-tema="rose"] .btn-claro-inv{border:1.5px solid #fff;color:#fff}.btn-claro-inv:hover{background:#fff;color:var(--terracota)}
-html[data-tema="rose"] .titulo{color:var(--terracota)}
-html[data-tema="rose"] .hero{background:linear-gradient(135deg,var(--crema),#fff 80%)}
-html[data-tema="rose"] .hero h1{color:var(--terracota)}.hero h1 em{color:var(--acento);font-style:italic}
-html[data-tema="rose"] .hero-foto .arco{inset:30px 10px 10px;border-radius:50%;background:var(--arena)}
-html[data-tema="rose"] .hero-foto .marco{border-radius:50%;width:92%;margin:0 auto;height:92%;align-self:center;top:4%}
-html[data-tema="rose"] .sello{border-radius:16px;left:0;border:1px solid var(--borde)}
-html[data-tema="rose"] .beneficios{background:#fff;border-bottom:0}
-html[data-tema="rose"] .beneficios .contenedor{background:var(--crema);border-radius:20px;margin-top:-10px;padding:26px 30px;gap:0;position:relative;max-width:calc(var(--ancho) - 40px)}
-html[data-tema="rose"] .beneficio{padding:0 18px;justify-content:center}
+html[data-tema="rose"] .btn-claro-inv{border:1.5px solid #fff;color:#fff;background:#fff;color:var(--terracota)}.btn-claro-inv:hover{background:var(--crema)}
+html[data-tema="rose"] .eyebrow{color:var(--tinta);letter-spacing:2.5px;font-size:11px}
+html[data-tema="rose"] .titulo{color:var(--tinta);font-weight:700}
+html[data-tema="rose"] section[id]{scroll-margin-top:120px}
+html[data-tema="rose"] .hero{background:#fff;position:relative}
+html[data-tema="rose"] .hero::before{content:"";position:absolute;right:-6%;top:6%;width:58%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 40%,var(--arena),var(--crema) 70%)}
+html[data-tema="rose"] .hero .contenedor{position:relative;min-height:560px;grid-template-columns:1fr 1fr;gap:10px}
+html[data-tema="rose"] .hero h1{color:var(--tinta);font-weight:700;font-size:clamp(36px,4.2vw,56px);line-height:1.05}
+html[data-tema="rose"] .hero h1 em{color:var(--terracota);font-style:normal}
+html[data-tema="rose"] .hero p{color:var(--tinta);font-size:16px;max-width:380px}
+html[data-tema="rose"] .hero-foto{height:560px}
+html[data-tema="rose"] .hero-foto .arco{display:none}
+html[data-tema="rose"] .hero-foto .marco{border-radius:0;height:100%;background:none;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 24%);mask-image:linear-gradient(to right,transparent 0,#000 24%)}
+html[data-tema="rose"] .hero-foto img{transform:scale(1.15);transform-origin:35% 0%}
+html[data-tema="rose"] .sello{display:none}
+html[data-tema="rose"] .beneficios{background:#fff;border-bottom:0;border-top:1px solid var(--borde);box-shadow:0 -10px 30px rgba(142,31,63,.05)}
+html[data-tema="rose"] .beneficios .contenedor{gap:0;padding-top:22px;padding-bottom:22px}
+html[data-tema="rose"] .beneficio{padding:0 18px;justify-content:center;flex-direction:column;text-align:center;gap:8px}
 html[data-tema="rose"] .beneficio+.beneficio{border-left:1px solid var(--borde)}
 html[data-tema="rose"] .beneficio svg{width:30px;height:30px}
-html[data-tema="rose"] .categoria{border-radius:18px;aspect-ratio:3/4}
-html[data-tema="rose"] .categoria .etiqueta{left:0;right:0;bottom:0;background:var(--terracota);color:#fff;border-radius:0}
-html[data-tema="rose"] .categoria .etiqueta span{color:#fff;opacity:.85}
+html[data-tema="rose"] #colecciones{padding-top:60px}
+html[data-tema="rose"] #colecciones .centro{display:flex;flex-direction:column;align-items:center}
+html[data-tema="rose"] #colecciones .eyebrow::before,html[data-tema="rose"] #colecciones .eyebrow::after{content:"";display:inline-block;width:34px;height:1px;background:var(--tinta);vertical-align:middle;margin:0 12px}
+html[data-tema="rose"] .categorias{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;max-width:1000px;margin-left:auto;margin-right:auto}
+html[data-tema="rose"] .categoria{border-radius:12px;aspect-ratio:3/4}
+html[data-tema="rose"] .categoria .etiqueta{left:0;right:0;bottom:0;background:var(--terracota);color:#fff;border-radius:0 0 12px 12px;padding:11px 14px;justify-content:center}
+html[data-tema="rose"] .categoria .etiqueta div span{display:none}
+html[data-tema="rose"] .categoria .etiqueta>span{display:none}
+html[data-tema="rose"] .categoria h3{font-family:var(--texto);font-size:14px;font-weight:500}
+html[data-tema="rose"] .categoria .etiqueta h3::after{content:" →"}
+html[data-tema="rose"] .promo{padding:20px 0}
+html[data-tema="rose"] .promo-caja{background:linear-gradient(100deg,var(--crema),var(--arena));border-radius:16px;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;overflow:hidden;color:var(--tinta)}
+html[data-tema="rose"] .promo-txt{padding:44px 50px}
+html[data-tema="rose"] .promo-txt .eyebrow{color:var(--acento);font-size:15px;letter-spacing:0;font-weight:500;text-transform:none}
+html[data-tema="rose"] .promo-txt h2{font-family:var(--texto);font-weight:700;font-size:clamp(34px,5vw,60px);line-height:1;margin:6px 0 10px;color:var(--tinta)}
+html[data-tema="rose"] .promo-txt p{margin-bottom:22px;color:var(--tinta)}
+html[data-tema="rose"] .promo .btn-claro-inv{background:var(--terracota);color:#fff;border-color:var(--terracota)}
+html[data-tema="rose"] .promo-foto{position:relative;height:300px;overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 22%);mask-image:linear-gradient(to right,transparent 0,#000 22%)}
+html[data-tema="rose"] .promo-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%}
+html[data-tema="rose"] #tienda .titulo{font-weight:700}
 html[data-tema="rose"] .filtro{border-radius:999px;border-color:var(--borde)}
 html[data-tema="rose"] .filtro.activo{background:var(--terracota);border-color:var(--terracota)}
-html[data-tema="rose"] .producto .foto{border-radius:16px;background:var(--crema)}
-html[data-tema="rose"] .insignia{background:var(--acento);border-radius:999px;padding:4px 12px}
-html[data-tema="rose"] .producto .rapido{border-radius:999px;background:var(--terracota);color:#fff}
-html[data-tema="rose"] .precio{color:var(--terracota);font-weight:600}
+html[data-tema="rose"] .grilla{gap:26px 16px}
+html[data-tema="rose"] .producto{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:10px;transition:.3s}
+html[data-tema="rose"] .producto:hover{box-shadow:0 14px 30px rgba(142,31,63,.10);transform:translateY(-3px)}
+html[data-tema="rose"] .producto .foto{border-radius:8px;background:var(--crema)}
+html[data-tema="rose"] .producto h3{font-size:13px;font-weight:500;margin-top:10px}
+html[data-tema="rose"] .producto .meta{position:relative;padding-right:40px;min-height:30px}
+html[data-tema="rose"] .producto .meta::after{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--terracota) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 7h12l-1 13H7L6 7z'/%3E%3Cpath d='M9 7a3 3 0 0 1 6 0'/%3E%3C/svg%3E") center/16px no-repeat}
+html[data-tema="rose"] .insignia{background:var(--acento);border-radius:999px;padding:3px 12px}
+html[data-tema="rose"] .producto .rapido{display:none}
+html[data-tema="rose"] .precio{color:var(--terracota);font-weight:700}
 html[data-tema="rose"] .packs-fondo{background:var(--crema)}
-html[data-tema="rose"] .pack{border-radius:20px}.pack.destacado{border-color:var(--acento)}.pack .tag{background:var(--acento);border-radius:999px}
-html[data-tema="rose"] .promo{padding:30px 0}
-html[data-tema="rose"] .promo-caja{background:linear-gradient(120deg,var(--cafe),var(--terracota));border-radius:28px;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;overflow:hidden;color:#fff;max-width:calc(var(--ancho) - 40px)}
-html[data-tema="rose"] .promo-txt{padding:54px 50px}
-html[data-tema="rose"] .promo-txt .eyebrow{color:#FFC9D8}
-html[data-tema="rose"] .promo-txt h2{font-family:var(--titulos);font-weight:500;font-size:clamp(28px,4vw,44px);line-height:1.1;margin:10px 0 14px}
-html[data-tema="rose"] .promo-txt p{opacity:.9;max-width:420px;margin-bottom:26px}
-html[data-tema="rose"] .promo-foto{height:100%;min-height:280px}
-html[data-tema="rose"] .promo-foto img{width:100%;height:100%;object-fit:cover;object-position:30% 25%;transform:scale(1.6);transform-origin:18% 12%}
-html[data-tema="rose"] .cierre{background:var(--terracota);color:#fff;text-align:center;padding:70px 0}
-html[data-tema="rose"] .cierre h2{font-family:var(--titulos);font-weight:500;font-size:clamp(26px,4vw,40px);margin-bottom:12px}
-html[data-tema="rose"] .cierre p{opacity:.9;margin-bottom:26px}
-html[data-tema="rose"] .tallas-fondo{background:var(--crema)}
+html[data-tema="rose"] .pack{border-radius:16px}.pack.destacado{border-color:var(--acento)}.pack .tag{background:var(--acento);border-radius:999px}
+html[data-tema="rose"] .feat{padding:20px 0}
+html[data-tema="rose"] .destacado-caja{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:linear-gradient(100deg,var(--arena),var(--crema));border-radius:16px;overflow:hidden}
+html[data-tema="rose"] .destacado-foto{position:relative;height:300px;overflow:hidden;-webkit-mask-image:linear-gradient(to left,transparent 0,#000 22%);mask-image:linear-gradient(to left,transparent 0,#000 22%)}
+html[data-tema="rose"] .destacado-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%}
+html[data-tema="rose"] .destacado-txt{padding:40px 50px}
+html[data-tema="rose"] .destacado-txt .eyebrow{color:var(--terracota);text-transform:none;letter-spacing:0;font-size:15px;font-weight:500}
+html[data-tema="rose"] .destacado-txt h2{font-family:var(--titulos);font-weight:700;font-size:clamp(28px,4vw,46px);line-height:1.1;margin:8px 0 12px;color:var(--tinta)}
+html[data-tema="rose"] .destacado-txt p{margin-bottom:22px}
+html[data-tema="rose"] .opiniones{padding:60px 0}
+html[data-tema="rose"] .op-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:30px}
+html[data-tema="rose"] .op{background:var(--crema);border-radius:14px;padding:26px 20px;text-align:center}
+html[data-tema="rose"] .op p{font-size:14px;margin-bottom:12px}.op b{display:block;font-size:14px}.op .est{color:#F2B01E;letter-spacing:2px}
+html[data-tema="rose"] .tallas-fondo{background:var(--cafe)}html[data-tema="rose"] .tallas-fondo .titulo{color:#fff}html[data-tema="rose"] .tallas-fondo .eyebrow{color:#FFC9D8}
+
+html[data-tema="rose"] .suscribete{background:var(--cafe);color:#fff;padding:34px 0}
+html[data-tema="rose"] .suscribete-caja{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+html[data-tema="rose"] .suscribete h2{font-family:var(--titulos);font-weight:500;font-size:28px}
+html[data-tema="rose"] .suscribete p{opacity:.85;font-size:14px}
+html[data-tema="rose"] .suscribete .boletin{background:#fff;border-radius:999px;padding:4px;display:flex;min-width:min(420px,100%)}
+html[data-tema="rose"] .suscribete .boletin input{flex:1;border:0;background:none;padding:0 18px;font:inherit;outline:0;color:var(--tinta);min-width:0}
+html[data-tema="rose"] .suscribete .boletin button{background:var(--acento);color:#fff;border-radius:999px;padding:11px 24px;font-weight:500}
+html[data-tema="rose"] .cierre{background:linear-gradient(100deg,var(--cafe),var(--terracota));color:#fff;text-align:left;padding:0;margin:30px 20px;border-radius:16px;overflow:hidden}
+html[data-tema="rose"] .cierre-caja{display:flex;align-items:center;gap:40px;padding-top:44px;padding-bottom:44px}
+html[data-tema="rose"] .cierre .bolsa{width:110px;height:110px;stroke-width:1;flex-shrink:0;opacity:.9}
+html[data-tema="rose"] .cierre h2{font-family:var(--titulos);font-weight:500;font-size:clamp(24px,3.4vw,38px);margin-bottom:6px}
+html[data-tema="rose"] .cierre p{opacity:.9;margin-bottom:18px}
 html[data-tema="rose"] footer{background:var(--cafe)}
-html[data-tema="rose"] .redes{background:var(--crema)}
+html[data-tema="rose"] .pie>div:last-child{display:none}
+html[data-tema="rose"] .pie{grid-template-columns:1.4fr 1fr 1fr}
+@media(max-width:980px){html[data-tema="rose"] .hero::before{width:80%}html[data-tema="rose"] .destacado-caja,html[data-tema="rose"] .promo-caja{grid-template-columns:1fr}html[data-tema="rose"] .promo-foto,html[data-tema="rose"] .destacado-foto{min-height:240px;-webkit-mask-image:none;mask-image:none}html[data-tema="rose"] .cierre-caja{flex-direction:column;text-align:center;gap:16px}}
 @media(max-width:760px){
-  html[data-tema="rose"] .btn-ver{display:none}
+  html[data-tema="rose"] .nav{grid-template-areas:"ham logo acc";grid-template-columns:auto 1fr auto;padding-top:8px;padding-bottom:8px;row-gap:0}
+  html[data-tema="rose"] .hamburguesa{grid-area:ham}
+  html[data-tema="rose"] .nav-envio,html[data-tema="rose"] .btn-ver{display:none}
+  html[data-tema="rose"] .menu a:first-child{background:none;color:inherit}
+  html[data-tema="rose"] .hero .contenedor{grid-template-columns:1fr;min-height:auto;gap:0}
   html[data-tema="rose"] .hero-foto{height:380px}
-  html[data-tema="rose"] .beneficios .contenedor{margin:10px 16px 0;padding:18px 8px;grid-template-columns:repeat(2,1fr);gap:14px 0;max-width:none}
+  html[data-tema="rose"] .hero-foto .marco{-webkit-mask-image:linear-gradient(to top,transparent 0,#000 18%);mask-image:linear-gradient(to top,transparent 0,#000 18%)}
+  html[data-tema="rose"] .beneficios .contenedor{padding:16px 8px;grid-template-columns:repeat(2,1fr);gap:16px 0}
   html[data-tema="rose"] .beneficio:nth-child(3){border-left:0}
   html[data-tema="rose"] .beneficio span{display:block;font-size:12px}
-  html[data-tema="rose"] .promo-caja{grid-template-columns:1fr;margin:0 16px;max-width:none}
-  html[data-tema="rose"] .promo-txt{padding:34px 24px}
-  html[data-tema="rose"] .promo-foto{min-height:240px}
+  html[data-tema="rose"] .categorias{grid-template-columns:repeat(2,1fr)}
+  html[data-tema="rose"] .promo-txt,html[data-tema="rose"] .destacado-txt{padding:28px 22px}
+  html[data-tema="rose"] .promo-caja,html[data-tema="rose"] .destacado-caja{margin:0 -4px}
+  html[data-tema="rose"] .cierre{margin:20px 16px}
+  html[data-tema="rose"] .pie{grid-template-columns:1fr}
 }
-html[data-tema="rose"] .promo[hidden],html[data-tema="rose"] .promo[hidden],html[data-tema="rose"] .cierre[hidden]{display:none}
 
-.btn-ver,.promo,.cierre{display:none}
+.btn-ver,.promo,.cierre,.feat,.suscribete,.nav-envio{display:none}
 html[data-tema="rose"] .btn-ver{display:inline-block}
-html[data-tema="rose"] .promo{display:block}
-html[data-tema="rose"] .cierre{display:block}
-html[data-tema="rose"] .promo[hidden],html[data-tema="rose"] .cierre[hidden]{display:none}
+html[data-tema="rose"] .nav-envio{display:flex}
+html[data-tema="rose"] .promo,html[data-tema="rose"] .feat,html[data-tema="rose"] .cierre,html[data-tema="rose"] .suscribete{display:block}
+html[data-tema="rose"] .promo[hidden],html[data-tema="rose"] .feat[hidden],html[data-tema="rose"] .cierre[hidden]{display:none}
+@media(max-width:760px){html[data-tema="rose"] .btn-ver,html[data-tema="rose"] .nav-envio{display:none}}
+.opiniones[hidden]{display:none}
 .dueno{margin-top:6px;font-size:13px;opacity:.8}
 html.cargando body{visibility:hidden}
 html.cargando *{animation-play-state:paused!important}
@@ -467,6 +530,7 @@ html.cargando *{animation-play-state:paused!important}
     <button class="icono-btn hamburguesa" id="btnMenu" aria-label="Abrir menú">
       <svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
+    <div class="nav-envio"><svg class="ico" viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span><b data-t="beneficios.1.titulo"></b><small data-t="beneficios.1.texto"></small></span></div>
     <a href="#inicio" class="logo" id="logo"></a>
     <nav class="menu" id="menu">
       <a href="#tienda">Tienda</a>
@@ -475,8 +539,8 @@ html.cargando *{animation-play-state:paused!important}
       <a href="#comprar">Cómo comprar</a>
       <a href="#ayuda">Ayuda</a>
     </nav>
+    <a href="#tienda" class="btn-ver" id="btnVerTienda">Ver tienda →</a>
     <div class="acciones">
-      <a href="#tienda" class="btn-ver" id="btnVerTienda">Ver tienda</a>
       <a href="#tienda" class="icono-btn" aria-label="Buscar">
         <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </a>
@@ -581,6 +645,27 @@ html.cargando *{animation-play-state:paused!important}
   </div>
 </section>
 
+<!-- ===================== BANNER DESTACADO ===================== -->
+<section class="feat" id="destacado">
+  <div class="contenedor destacado-caja">
+    <div class="destacado-foto"><img id="destFoto" src="" alt=""></div>
+    <div class="destacado-txt">
+      <span class="eyebrow" data-t="destacado.eyebrow"></span>
+      <h2 data-t="destacado.titulo"></h2>
+      <p data-t="destacado.texto"></p>
+      <a href="#tienda" class="btn btn-oscuro" data-t="destacado.boton"></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== OPINIONES (solo con opiniones reales) ===================== -->
+<section class="opiniones" id="opiniones" hidden>
+  <div class="contenedor">
+    <div class="centro"><h2 class="titulo" data-t="opiniones.titulo"></h2><p class="subtitulo" data-t="opiniones.subtitulo"></p></div>
+    <div class="op-lista" id="opLista"></div>
+  </div>
+</section>
+
 <!-- ===================== CÓMO COMPRAR ===================== -->
 <section class="seccion" id="comprar">
   <div class="contenedor">
@@ -630,12 +715,22 @@ html.cargando *{animation-play-state:paused!important}
   </div>
 </section>
 
+<!-- ===================== SUSCRIPCIÓN ===================== -->
+<section class="suscribete" id="suscribete">
+  <div class="contenedor suscribete-caja">
+    <div><h2>Mantente a la moda</h2><p>Recibe novedades y ofertas antes que nadie.</p></div>
+    <form class="boletin" onsubmit="event.preventDefault();mostrarToast('¡Gracias por suscribirte!');this.reset()">
+      <input type="email" required placeholder="Tu correo" aria-label="Tu correo">
+      <button type="submit">Suscribirme</button>
+    </form>
+  </div>
+</section>
+
 <!-- ===================== LLAMADO FINAL ===================== -->
 <section class="cierre" id="cierre">
-  <div class="contenedor">
-    <h2 data-t="cierre.titulo"></h2>
-    <p data-t="cierre.texto"></p>
-    <a href="#tienda" class="btn btn-claro-inv" data-t="cierre.boton"></a>
+  <div class="contenedor cierre-caja">
+    <svg class="ico bolsa" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+    <div class="cierre-txt"><h2 data-t="cierre.titulo"></h2><p data-t="cierre.texto"></p><a href="#tienda" class="btn btn-claro-inv" data-t="cierre.boton"></a></div>
   </div>
 </section>
 
@@ -775,6 +870,11 @@ function pintarTodo(){
   const pr = D.promo || {}, ci = D.cierre || {};
   $("#promo").hidden = pr.activo === false; $("#cierre").hidden = ci.activo === false;
   if(pr.foto) $("#promoFoto").src = pr.foto;
+  const de = D.destacado || {};
+  $("#destacado").hidden = de.activo === false; if(de.foto) $("#destFoto").src = de.foto;
+  const op = D.opiniones || {}, ops = (op.items || []).filter(o => o && o.texto);
+  $("#opiniones").hidden = !(op.activo && ops.length);
+  $("#opLista").innerHTML = ops.map(o => `<div class="op"><p>“${esc(o.texto)}”</p><b>${esc(o.nombre || "")}</b><span class="est">${"★".repeat(Math.max(1, Math.min(5, +o.estrellas || 5)))}</span></div>`).join("");
 
   /* Barra de anuncio */
   const frases = (D.anuncio.frases || []).filter(Boolean);
@@ -1051,7 +1151,9 @@ if(PREVIA){
     [".paso", "comprar", "Paso para comprar", el => ({ ficha: idx(el, ".paso") + 1 })],
     ["#listaFaq details", "faq", "Pregunta frecuente", el => ({ ficha: idx(el, "#listaFaq details") + 1 })],
     ["#promo", "promo", "Banner de oferta", () => ({ ficha: 1 })],
-    ["#cierre", "promo", "Llamado final", () => ({ ficha: 2 })],
+    ["#destacado", "promo", "Banner destacado", () => ({ ficha: 2 })],
+    ["#opiniones", "promo", "Opiniones", () => ({ ficha: 3 })],
+    ["#cierre", "promo", "Llamado final", () => ({ ficha: 4 })],
     [".beneficio", "anuncio", "Beneficio", el => ({ ficha: idx(el, ".beneficio") + 1 })],
     [".anuncio", "anuncio", "Barra de anuncios", () => ({ ficha: 0 })],
     [".beneficios", "anuncio", "Beneficios", () => ({ ficha: 1 })],
