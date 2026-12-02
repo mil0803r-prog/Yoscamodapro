@@ -5,9 +5,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yosca Moda Pro</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%2300c383%22/%3E%3Cstop offset=%221%22 stop-color=%22%23005c3b%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2240%22 height=%2240%22 rx=%2211%22 fill=%22url(%23g)%22/%3E%3Cpath d=%22M11.5 10.5 20 22l8.5-11.5M20 22v8%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%223.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#005c3b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Yosca Moda">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <script src="firebase-config.js"></script>
 <script>if(window.YOSCA_FIREBASE&&window.YOSCA_FIREBASE.apiKey)document.documentElement.classList.add('fb')</script>
 <script type="module" src="firebase-boot.js"></script>
+<script>
+(function(){
+  var el=document.documentElement,pide=el.requestFullscreen||el.webkitRequestFullscreen;
+  var activa=function(){return !!(document.fullscreenElement||document.webkitFullscreenElement)};
+  var pref=function(){try{var v=localStorage.getItem('yosca_fs');return v===null?matchMedia('(pointer: coarse)').matches:v==='1'}catch(e){return false}};   // en celulares viene activada por defecto
+  function entrar(){if(activa()||!pide)return;try{var r=pide.call(el,{navigationUI:'hide'});if(r&&r.catch)r.catch(function(){})}catch(e){}}
+  function salir(){var f=document.exitFullscreen||document.webkitExitFullscreen;if(activa()&&f)try{f.call(document)}catch(e){}}
+  function pintar(){var c=document.getElementById('fsCard');if(!c)return;
+    if(!pide||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true){c.hidden=true;return}
+    c.hidden=false;document.getElementById('fsAuto').checked=pref();document.getElementById('fsBtn').textContent=activa()?'Salir de pantalla completa':'Poner pantalla completa ahora'}
+  document.addEventListener('click',function(e){var t=e.target;
+    if(t&&t.id==='fsBtn'){activa()?salir():entrar();setTimeout(pintar,300);return}
+    if(t&&t.id==='fsAuto'){try{localStorage.setItem('yosca_fs',t.checked?'1':'0')}catch(x){}return}
+  });
+  // Los navegadores exigen un toque del usuario: se activa con el primer toque si así lo elegiste
+  var uno=function(){if(pref())entrar();document.removeEventListener('pointerup',uno,true)};
+  document.addEventListener('pointerup',uno,true);
+  document.addEventListener('fullscreenchange',pintar);document.addEventListener('webkitfullscreenchange',pintar);
+  addEventListener('load',function(){setTimeout(pintar,900)});
+})();
+</script>
+<script>
+(function(){
+  var ev=null,card=function(){return document.getElementById('instCard')};
+  var standalone=function(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true};
+  function mostrar(){var c=card();if(!c)return;if(standalone()){c.hidden=true;return}
+    var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+    if(ev){c.hidden=false;document.getElementById('instBtn').hidden=false}
+    else{c.hidden=false;document.getElementById('instBtn').hidden=true;document.getElementById('instTxt').innerHTML=ios?'En Safari toca <b>Compartir</b> y luego <b>Agregar a pantalla de inicio</b>. Se abrirá a pantalla completa, sin la barra del navegador.':'En Chrome toca los tres puntitos <b>⋮</b> y elige <b>Instalar aplicación</b>. Se abrirá a pantalla completa, sin la barra del navegador. (La barra verde que ves ahora es el navegador: solo desaparece al abrirla desde el icono instalado.)'}
+  }
+  addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;mostrar()});
+  addEventListener('appinstalled',function(){ev=null;mostrar()});
+  document.addEventListener('click',function(e){if(e.target&&e.target.id==='instBtn'&&ev){ev.prompt();ev.userChoice.finally(function(){ev=null;mostrar()})}});
+  addEventListener('load',function(){setTimeout(mostrar,800)});
+})();
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -1015,7 +1059,7 @@ async function connectFirebase(){
 }
 
 /* ================= ACCESO PRIVADO: solicitudes, permisos y equipo ================= */
-function accParar(){ui.eqOn=false;ui.integOn=false;ui.entOn=false;ui.entPrimera=false;ui.entrantes=[];ui.waHookOn=false;ui.waHook=null;ui.waHookUlt=null;accUnsub.forEach(f=>{try{f&&f()}catch(e){}});accUnsub=[];ACC={rol:'',permisos:{},duenio:''};ui.eqSol=[];ui.eqAcc=[];$('#lock').hidden=true}
+function accParar(){ui.eqOn=false;ui.integOn=false;ui.entOn=false;ui.entPrimera=false;ui.entInicio=false;ui.entAv=new Set();ui.entrantes=[];ui.waHookOn=false;ui.waHook=null;ui.waHookUlt=null;accUnsub.forEach(f=>{try{f&&f()}catch(e){}});accUnsub=[];ACC={rol:'',permisos:{},duenio:''};ui.eqSol=[];ui.eqAcc=[];$('#lock').hidden=true}
 function lockMostrar(estado){
   const u=FB_USER||{},em=esc(u.email||'');
   const salir='<button class="btn del" type="button" id="lockOut">Cerrar sesión</button>';
@@ -1253,6 +1297,19 @@ document.addEventListener('click',async e=>{
 });
 
 /* ---------- Pedidos entrantes (llegan por la API/MCP) ---------- */
+// Al volver a la plataforma (por ejemplo desde ChatGPT), avisa de los pedidos entrantes que no habías visto y te lleva a aceptarlos
+function entrantesAlVolver(){
+  if(document.visibilityState!=='visible'||!puedeHerr('integ')||!ui.entOn)return;
+  setTimeout(()=>{
+    const av=ui.entAv||new Set(),sin=(ui.entrantes||[]).filter(x=>!av.has(x.id));
+    if(!sin.length)return;
+    ui.entAv=new Set([...av,...sin.map(x=>x.id)]);
+    toast('📥 '+(sin.length===1?'Nuevo pedido entrante de '+((sin[0].cliente||{}).nombre||'un cliente'):sin.length+' pedidos nuevos')+': acéptalo en Pedidos');
+    try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}
+    showTab('ped');
+  },900);
+}
+document.addEventListener('visibilitychange',entrantesAlVolver);addEventListener('focus',entrantesAlVolver);addEventListener('pageshow',entrantesAlVolver);
 function entrantesIniciar(){
   if(!puedeHerr('integ')||ui.entOn||!(window.YoscaFB&&YoscaFB.store))return;ui.entOn=true;
   const st=YoscaFB.store(datosUid());
@@ -1266,7 +1323,8 @@ function entrantesIniciar(){
     const pend=l.filter(x=>x.estado==='pendiente').sort((a,b)=>(b.creado||0)-(a.creado||0)),antes=new Set((ui.entrantes||[]).map(x=>x.id));
     const nuevos=ui.entPrimera?pend.filter(x=>!antes.has(x.id)):[];ui.entPrimera=true;
     ui.entrantes=pend;pintarNav();renderEntrantes();
-    if(nuevos.length)toast('📥 '+(nuevos.length===1?'Nuevo pedido entrante de '+((nuevos[0].cliente||{}).nombre||'un cliente'):nuevos.length+' pedidos nuevos entrantes'));
+    if(nuevos.length&&document.visibilityState==='visible'){toast('📥 '+(nuevos.length===1?'Nuevo pedido entrante de '+((nuevos[0].cliente||{}).nombre||'un cliente'):nuevos.length+' pedidos nuevos entrantes'));try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}}
+    if(document.visibilityState==='visible'){ui.entAv=new Set([...(ui.entAv||[]),...(nuevos.length?nuevos:[]).map(x=>x.id)]);if(!ui.entInicio){ui.entInicio=true;ui.entAv=new Set([...(ui.entAv||[]),...pend.map(x=>x.id)]);if(pend.length)toast('📥 Tienes '+pend.length+(pend.length===1?' pedido':' pedidos')+' por aceptar')}}
     // limpieza: lo aceptado o rechazado hace más de una semana se borra
     l.filter(x=>x.estado!=='pendiente'&&(x.creado||0)<Date.now()-7*864e5).forEach(x=>{try{st.del('entrantes',x.id)}catch(e){}});
   },()=>{}));
