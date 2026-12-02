@@ -759,8 +759,10 @@ const fotoHTML = (src, alt, extra = "") => src ? `<img src="${esc(src)}" alt="${
 let filtroActual = "todos";
 function pintarTodo(){
   const raiz = document.documentElement;
-  raiz.dataset.tema = D.marca.tema === "clasico" ? "clasico" : "rose";
-  const col = D.marca.colores || {};
+  const PRESET = { rose:{ crema:"#FFF1F3", arena:"#FADDE3", terracota:"#8E1F3F", cafe:"#6B1230", acento:"#C94B72", tinta:"#2B1A20" }, clasico:{ crema:"#FAF0E8", arena:"#F6E3D6", terracota:"#9C5C40", cafe:"#6E3F2C", acento:"#B9775A", tinta:"#2A2220" } };
+  const forzado = (location.search.match(/[?&]tema=(rose|clasico)/) || [])[1];
+  raiz.dataset.tema = forzado || (D.marca.tema === "clasico" ? "clasico" : "rose");
+  const col = forzado ? PRESET[forzado] : (D.marca.colores || {});
   Object.keys(col).forEach(k => raiz.style.setProperty("--" + k, col[k]));
   raiz.style.setProperty("--radio-btn", ({ cuadrado:"2px", redondeado:"10px", pildora:"999px" })[(D.marca.boton || {}).forma] || "2px");
   document.title = D.marca.tituloPestana || "";

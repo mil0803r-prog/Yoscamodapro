@@ -1469,8 +1469,20 @@ function tiUrl(){const t=tiCfg(),i=tiInfo(t.dominio);return i?'https://'+i.dom:'
 function tiConfigJs(){const n=tiNubeCfg();return '/* Conexión con la nube (Supabase). Estos datos son públicos: se pueden ver en la página. NO pongas aquí la clave service_role. */\nwindow.YOSCA_NUBE = {\n  url: '+JSON.stringify(n.url)+',\n  clave: '+JSON.stringify(n.clave)+',\n  tienda: '+JSON.stringify(n.tienda)+'\n};\n'}
 function tiGuardarLocal(){try{const n=tiNubeCfg();if(n.url&&n.clave)localStorage.setItem('yosca_tienda_nube',JSON.stringify(n));else localStorage.removeItem('yosca_tienda_nube')}catch(e){}}
 const tiCopiar=async(t)=>{try{await navigator.clipboard.writeText(t);toast('Copiado: '+t)}catch(e){toast('No se pudo copiar. Selecciónalo y cópialo a mano.')}};
-const TI_TABS=[['editor','Editor'],['dominio','Dominio'],['nube','Nube'],['ayuda','Ayuda']];
+const TI_TABS=[['disenos','Diseños'],['editor','Editor'],['dominio','Dominio'],['nube','Nube'],['ayuda','Ayuda']];
 
+/* Diseños de la tienda: para agregar uno nuevo, añade una fila aquí (y su estilo en tienda/index.html) */
+const DISENOS=[
+  {id:'rose',nombre:'Rose',nuevo:true,desc:'Rosa y vino: portada con círculo, banner de oferta y llamado final.'},
+  {id:'clasico',nombre:'Clásico',nuevo:false,desc:'El diseño anterior en tonos tierra.'}
+];
+function tiDisenos(){
+  $('#tiBody').innerHTML=`<div class="card" style="margin-top:12px"><h3>Diseños de la tienda</h3><p class="sub">Elige el aspecto de tu tienda. Se abre el Editor con el diseño aplicado; ahí toca <b>Guardar</b> para publicarlo. Aquí iremos agregando más diseños.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:12px">${DISENOS.map(d=>`<div class="card" style="padding:10px;margin:0">
+    <div style="height:260px;overflow:hidden;border-radius:12px;border:1px solid var(--bd,#e5e7eb);position:relative"><iframe src="tienda/index.html?vista=previa&tema=${d.id}" title="Vista de ${esc(d.nombre)}" loading="lazy" tabindex="-1" style="width:1000px;height:1100px;border:0;transform:scale(.23);transform-origin:0 0;pointer-events:none"></iframe></div>
+    <h4 style="margin:10px 0 2px">${esc(d.nombre)}${d.nuevo?' <span class="ti-chip ok" style="font-size:11px">Nuevo</span>':''}</h4><p class="hint" style="margin:0 0 8px">${esc(d.desc)}</p>
+    <button class="btn pri" type="button" data-disenoid="${d.id}" style="width:100%">Usar este diseño</button></div>`).join('')}</div></div>`;
+}
 function tiCabecera(){
   const t=tiCfg(),i=tiInfo(t.dominio),n=tiNubeCfg();
   const dom=i?(t.verificado?`<span class="ti-chip ok">Dominio: ${esc(i.dom)} ✓</span>`:`<span class="ti-chip warn">Dominio: ${esc(i.dom)} · sin verificar</span>`):'<span class="ti-chip">Dominio: sin configurar</span>';
@@ -1586,12 +1598,14 @@ function renderTienda(){
   $('#tiEditor').hidden=ui.tiTab!=='editor';
   const v=$('#tiVer');if(v)v.href=tiUrl()||'tienda/index.html';
   if(ui.tiTab==='editor')$('#tiBody').innerHTML='';
+  else if(ui.tiTab==='disenos')tiDisenos();
   else if(ui.tiTab==='dominio')tiDominio();
   else if(ui.tiTab==='nube')tiNube();
   else tiAyuda();
 }
 document.addEventListener('click',e=>{
   const sg=e.target.closest('#v-tienda [data-ti]');if(sg){ui.tiTab=sg.dataset.ti;renderTienda();return}
+  const dz=e.target.closest('#v-tienda [data-disenoid]');if(dz){const f=$('#tiendaFrame');ui.tiTab='editor';renderTienda();setTimeout(()=>{try{f.contentWindow.postMessage({tipo:'yosca-tema',tema:dz.dataset.disenoid},'*')}catch(x){}},150);return}
   const cp=e.target.closest('#v-tienda [data-copia]');if(cp){tiCopiar(cp.dataset.copia);return}
   const id=e.target.id;
   if(id==='tiVerificar')tiVerificar();
