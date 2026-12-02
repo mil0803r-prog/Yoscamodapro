@@ -3,6 +3,8 @@ window.YOSCA = {
   "marca": {
     "logo": "YOSCA",
     "logoSub": "MODA",
+    "tema": "rose",
+    "dueno": "",
     "tituloPestana": "Yosca Moda · Polos básicos para mujer",
     "descripcionGoogle": "Polos básicos para dama de algodón 100%, hechos en Perú. Cuello redondo y cuello V en tallas S, M y L.",
     "colores": {

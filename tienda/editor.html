@@ -363,6 +363,7 @@ function updFila(i){
 /* ---------- páginas ---------- */
 const COL=[['crema','Fondo de la página','Fondo claro de la portada.'],['arena','Fondo suave','Tarjetas y detalles.'],['terracota','Color principal','Botones al pasar el mouse.'],['cafe','Barra superior y pie','Franja de anuncios y final de la página.'],['acento','Color de detalles','Palabras destacadas y subrayados.'],['tinta','Textos y botones oscuros','Letras y botones principales.']];
 const PAL=[['Tierra','#FAF0E8','#F6E3D6','#9C5C40','#6E3F2C','#B9775A','#2A2220'],['Rosa','#FFF1F4','#FAD9E1','#C2185B','#7B1E3A','#E58FB0','#2A2022'],['Verde','#F1F6EE','#DCE9D3','#2E7D32','#1B4D2E','#6FA36B','#1F2A22'],['Azul','#EEF4FB','#D6E4F5','#1E5AA8','#0B1F44','#4C8FD6','#14202E'],['Negro y dorado','#F7F4EC','#EBE4D2','#C9A227','#161616','#C9A227','#161616']];
+const TEMAS=[['rose','Rose (nuevo)',['#FFF1F3','#FADDE3','#8E1F3F','#6B1230','#C94B72','#2B1A20']],['clasico','Clásico (anterior)',['#FAF0E8','#F6E3D6','#9C5C40','#6E3F2C','#B9775A','#2A2220']]];
 const FORMAS=[['cuadrado','Cuadrado'],['redondeado','Redondeado'],['pildora','Pastilla']];
 const P={
  prendas:{t:'Prendas',ir:'tienda',h:()=>`<p class="desc">Edita el <b>precio</b>, la oferta, la insignia y si se ve o está agotada. Toca una prenda para abrirla.</p>
@@ -400,9 +401,10 @@ const P={
    ${tarj('Redes sociales',`<div class="g1">${campo('TikTok (enlace)','contacto.tiktok',{ph:'https://…'})}${campo('Facebook (enlace)','contacto.facebook',{ph:'https://…'})}${campo('Instagram (enlace)','contacto.instagram',{ph:'https://…'})}</div>`)}
    ${tarj('Sección de redes',`<div class="g1">${campo('Frase pequeña','secciones.redes.eyebrow',{max:60})}${campo('Título','secciones.redes.titulo',{max:80})}${campo('Subtítulo','secciones.redes.subtitulo',{tipo:'textarea',max:200})}</div>`)}`},
  marca:{t:'Marca, colores y pie',ir:'inicio',h:()=>`<p class="desc">La identidad de tu tienda: nombre, colores y botones.</p>
+   ${tarj('Tema de la tienda',`<div class="paletas"><span>Elige el diseño completo:</span>${TEMAS.map(([v,l,c])=>`<button type="button" class="pal" data-tema="${v}" style="${(g('marca.tema')||'rose')===v?'border-color:var(--ac,#C94B72);box-shadow:0 0 0 2px rgba(201,75,114,.25)':''}"><i style="background:${c[2]}"></i><i style="background:${c[4]}"></i>${l}${(g('marca.tema')||'rose')===v?' ✓':''}</button>`).join('')}</div><p class="desc" style="margin-top:8px">Rose: rosa y vino con banner de oferta. Clásico: el diseño anterior. Al cambiar de tema se ajustan también los colores.</p>`)}
    ${tarj('Colores',`<div class="paletas"><span>Combinaciones rápidas:</span>${PAL.map(x=>`<button type="button" class="pal" data-pal="${x.slice(1).join(',')}"><i style="background:${x[3]}"></i><i style="background:${x[5]}"></i><i style="background:${x[1]}"></i>${x[0]}</button>`).join('')}</div><div class="g2">${COL.map(([k,l,h])=>campo(l,'marca.colores.'+k,{tipo:'color',hint:h})).join('')}</div>`)}
    ${tarj('Forma de los botones',`<div class="formas">${FORMAS.map(([v,l])=>`<label class="forma"><input type="radio" name="forma" data-p="marca.boton.forma" data-k="radio" value="${v}" ${(g('marca.boton.forma')||'cuadrado')===v?'checked':''}><span class="b ${v}">${l}</span></label>`).join('')}</div>`)}
-   ${tarj('Nombre y buscadores',`<div class="g2">${campo('Logo','marca.logo',{max:20})}${campo('Palabra bajo el logo','marca.logoSub',{max:20})}</div><div class="g1" style="margin-top:10px">${campo('Título de la pestaña','marca.tituloPestana',{max:70})}${campo('Descripción para Google','marca.descripcionGoogle',{tipo:'textarea',max:160})}</div>`)}
+   ${tarj('Nombre y buscadores',`<div class="g2">${campo('Logo','marca.logo',{max:20})}${campo('Palabra bajo el logo','marca.logoSub',{max:20})}${campo('Nombre del dueño','marca.dueno',{max:40,hint:'Aparece en el pie: Tienda de …'})}</div><div class="g1" style="margin-top:10px">${campo('Título de la pestaña','marca.tituloPestana',{max:70})}${campo('Descripción para Google','marca.descripcionGoogle',{tipo:'textarea',max:160})}</div>`)}
    ${tarj('Pie de página',`<div class="g1">${campo('Nota de envío','textos.notaEnvio',{max:140})}${campo('Descripción','textos.pieDescripcion',{tipo:'textarea',max:200})}${campo('Derechos','textos.derechos',{max:80})}${campo('Medios de pago','textos.pagos',{max:80})}</div>`)}`},
  publicar:{t:'Guardar y publicar',ir:'',h:()=>`<p class="desc">Tus cambios solo se ven en la tienda cuando los <b>guardas</b>.</p>
    <div class="aviso" id="avisoGuardar">${JSON.stringify(D)!==BASE?'Tienes cambios sin guardar.':'No hay cambios pendientes.'}</div>
@@ -504,6 +506,8 @@ ed.addEventListener('change',e=>{const el=e.target;if(el.dataset&&el.dataset.p&&
 ed.addEventListener('click',e=>{
   const ab=e.target.closest('[data-abrir]');
   if(ab){const i=+ab.dataset.abrir,f=ab.closest('.fila');f.classList.toggle('abierta');f.classList.contains('abierta')?filasAbiertas.add(i):filasAbiertas.delete(i);return}
+  const tm=e.target.closest('[data-tema]');
+  if(tm){const T=TEMAS.find(x=>x[0]===tm.dataset.tema);pila.push(JSON.stringify(D));s('marca.tema',T[0]);['crema','arena','terracota','cafe','acento','tinta'].forEach((k,i)=>s('marca.colores.'+k,T[2][i]));dibujar();previa();estado();return}
   const pal=e.target.closest('.pal');
   if(pal){const v=pal.dataset.pal.split(',');pila.push(JSON.stringify(D));['crema','arena','terracota','cafe','acento','tinta'].forEach((k,i)=>s('marca.colores.'+k,v[i]));dibujar();previa();estado();return}
   if(e.target.id==='aplicarTodos'){const v=parseFloat($('#precioTodos').value);if(!(v>=0)){toast('Escribe el precio que quieres poner');return}
