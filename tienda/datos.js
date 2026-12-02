@@ -6,12 +6,12 @@ window.YOSCA = {
     "tituloPestana": "Yosca Moda · Polos básicos para mujer",
     "descripcionGoogle": "Polos básicos para dama de algodón 100%, hechos en Perú. Cuello redondo y cuello V en tallas S, M y L.",
     "colores": {
-      "crema": "#FAF0E8",
-      "arena": "#F6E3D6",
-      "terracota": "#9C5C40",
-      "cafe": "#6E3F2C",
-      "acento": "#B9775A",
-      "tinta": "#2A2220"
+      "crema": "#FFF1F3",
+      "arena": "#FADDE3",
+      "terracota": "#8E1F3F",
+      "cafe": "#6B1230",
+      "acento": "#C94B72",
+      "tinta": "#2B1A20"
     }
   },
   "moneda": "S/ ",
@@ -37,6 +37,20 @@ window.YOSCA = {
     "foto": "img/foto-01.jpg",
     "selloNumero": "100%",
     "selloTexto": "Algodón premium"
+  },
+  "promo": {
+    "activo": true,
+    "eyebrow": "Oferta de temporada",
+    "titulo": "Llévate más, paga menos",
+    "texto": "Arma tu pack de polos y ahorra en cada prenda.",
+    "boton": "Ver packs",
+    "foto": "img/foto-02.jpg"
+  },
+  "cierre": {
+    "activo": true,
+    "titulo": "¿Lista para renovar tu clóset?",
+    "texto": "Elige tus polos favoritos y te atendemos por WhatsApp.",
+    "boton": "Comprar ahora"
   },
   "beneficios": [
     { "titulo": "Algodón 100%", "texto": "Suave y transpirable" },

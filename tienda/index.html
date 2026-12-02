@@ -24,8 +24,8 @@ if(window.YOSCA_NUBE && YOSCA_NUBE.url && YOSCA_NUBE.clave && !/[?&]vista=previa
   --cafe:#6E3F2C;
   --acento:#B9775A;
   --tinta:#2A2220;
-  --gris:#6E5E56;
-  --borde:#EBD6C9;
+  --gris:#7A5F68;
+  --borde:#F3D3DB;
   --blanco:#FFFFFF;
   --verde-wa:#25D366;
   --titulos:'Playfair Display', Georgia, serif;
@@ -377,6 +377,71 @@ details[open] p{animation:subir .45s var(--suave)}
 .agotado{position:absolute;inset:0;background:rgba(255,255,255,.6);display:grid;place-items:center;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:500}
 .sin-foto{width:100%;height:100%;display:grid;place-items:center;color:var(--gris);font-size:13px}
 html.previa .revelar{opacity:1;transform:none}
+
+/* =========================================================
+   PLANTILLA "ROSE" (rosa y vino) — sobre la base anterior
+   ========================================================= */
+body{background:#fff}
+.anuncio{background:var(--terracota)}
+header{background:rgba(255,255,255,.97)}
+.menu{gap:8px}
+.menu a{padding:9px 18px;border-radius:999px;font-weight:500;transition:.25s}
+.menu a::after{display:none}
+.menu a:hover{background:var(--crema);color:var(--terracota)}
+.btn-ver{background:var(--terracota);color:#fff;padding:11px 24px;border-radius:999px;font-size:13px;font-weight:500;letter-spacing:.5px;transition:.25s}
+.btn-ver:hover{background:var(--cafe)}
+.contador{background:var(--acento)}
+.btn{border-radius:999px}
+.btn-oscuro{background:var(--terracota)}.btn-oscuro:hover{background:var(--cafe)}
+.btn-claro{border-color:var(--terracota);color:var(--terracota)}.btn-claro:hover{background:var(--terracota);color:#fff}
+.btn-claro-inv{border:1.5px solid #fff;color:#fff}.btn-claro-inv:hover{background:#fff;color:var(--terracota)}
+.titulo{color:var(--terracota)}
+.hero{background:linear-gradient(135deg,var(--crema),#fff 80%)}
+.hero h1{color:var(--terracota)}.hero h1 em{color:var(--acento);font-style:italic}
+.hero-foto .arco{inset:30px 10px 10px;border-radius:50%;background:var(--arena)}
+.hero-foto .marco{border-radius:50%;width:92%;margin:0 auto;height:92%;align-self:center;top:4%}
+.sello{border-radius:16px;left:0;border:1px solid var(--borde)}
+.beneficios{background:#fff;border-bottom:0}
+.beneficios .contenedor{background:var(--crema);border-radius:20px;margin-top:-10px;padding:26px 30px;gap:0;position:relative;max-width:calc(var(--ancho) - 40px)}
+.beneficio{padding:0 18px;justify-content:center}
+.beneficio+.beneficio{border-left:1px solid var(--borde)}
+.beneficio svg{width:30px;height:30px}
+.categoria{border-radius:18px;aspect-ratio:3/4}
+.categoria .etiqueta{left:0;right:0;bottom:0;background:var(--terracota);color:#fff;border-radius:0}
+.categoria .etiqueta span{color:#fff;opacity:.85}
+.filtro{border-radius:999px;border-color:var(--borde)}
+.filtro.activo{background:var(--terracota);border-color:var(--terracota)}
+.producto .foto{border-radius:16px;background:var(--crema)}
+.insignia{background:var(--acento);border-radius:999px;padding:4px 12px}
+.producto .rapido{border-radius:999px;background:var(--terracota);color:#fff}
+.precio{color:var(--terracota);font-weight:600}
+.packs-fondo{background:var(--crema)}
+.pack{border-radius:20px}.pack.destacado{border-color:var(--acento)}.pack .tag{background:var(--acento);border-radius:999px}
+.promo{padding:30px 0}
+.promo-caja{background:linear-gradient(120deg,var(--cafe),var(--terracota));border-radius:28px;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;overflow:hidden;color:#fff;max-width:calc(var(--ancho) - 40px)}
+.promo-txt{padding:54px 50px}
+.promo-txt .eyebrow{color:#FFC9D8}
+.promo-txt h2{font-family:var(--titulos);font-weight:500;font-size:clamp(28px,4vw,44px);line-height:1.1;margin:10px 0 14px}
+.promo-txt p{opacity:.9;max-width:420px;margin-bottom:26px}
+.promo-foto{height:100%;min-height:280px}
+.promo-foto img{width:100%;height:100%;object-fit:cover;object-position:30% 25%;transform:scale(1.6);transform-origin:18% 12%}
+.cierre{background:var(--terracota);color:#fff;text-align:center;padding:70px 0}
+.cierre h2{font-family:var(--titulos);font-weight:500;font-size:clamp(26px,4vw,40px);margin-bottom:12px}
+.cierre p{opacity:.9;margin-bottom:26px}
+.tallas-fondo{background:var(--crema)}
+footer{background:var(--cafe)}
+.redes{background:var(--crema)}
+@media(max-width:760px){
+  .btn-ver{display:none}
+  .hero-foto{height:380px}
+  .beneficios .contenedor{margin:10px 16px 0;padding:18px 8px;grid-template-columns:repeat(2,1fr);gap:14px 0;max-width:none}
+  .beneficio:nth-child(3){border-left:0}
+  .beneficio span{display:block;font-size:12px}
+  .promo-caja{grid-template-columns:1fr;margin:0 16px;max-width:none}
+  .promo-txt{padding:34px 24px}
+  .promo-foto{min-height:240px}
+}
+html.previa .promo[hidden],.promo[hidden],.cierre[hidden]{display:none}
 html.cargando body{visibility:hidden}
 html.cargando *{animation-play-state:paused!important}
 </style>
@@ -404,6 +469,7 @@ html.cargando *{animation-play-state:paused!important}
       <a href="#ayuda">Ayuda</a>
     </nav>
     <div class="acciones">
+      <a href="#tienda" class="btn-ver" id="btnVerTienda">Ver tienda</a>
       <a href="#tienda" class="icono-btn" aria-label="Buscar">
         <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </a>
@@ -465,6 +531,19 @@ html.cargando *{animation-play-state:paused!important}
       <h2 class="titulo" data-t="secciones.categorias.titulo"></h2>
     </div>
     <div class="categorias" id="categorias"></div>
+  </div>
+</section>
+
+<!-- ===================== BANNER PROMO ===================== -->
+<section class="promo" id="promo">
+  <div class="contenedor promo-caja">
+    <div class="promo-txt">
+      <span class="eyebrow" data-t="promo.eyebrow"></span>
+      <h2 data-t="promo.titulo"></h2>
+      <p data-t="promo.texto"></p>
+      <a href="#packs" class="btn btn-claro-inv" data-t="promo.boton"></a>
+    </div>
+    <div class="promo-foto"><img id="promoFoto" src="" alt=""></div>
   </div>
 </section>
 
@@ -541,6 +620,15 @@ html.cargando *{animation-play-state:paused!important}
     <h2 class="titulo" data-t="secciones.redes.titulo"></h2>
     <p class="subtitulo" style="margin:0 auto" data-t="secciones.redes.subtitulo"></p>
     <div class="botones" id="botonesRedes"></div>
+  </div>
+</section>
+
+<!-- ===================== LLAMADO FINAL ===================== -->
+<section class="cierre" id="cierre">
+  <div class="contenedor">
+    <h2 data-t="cierre.titulo"></h2>
+    <p data-t="cierre.texto"></p>
+    <a href="#tienda" class="btn btn-claro-inv" data-t="cierre.boton"></a>
   </div>
 </section>
 
@@ -672,6 +760,9 @@ function pintarTodo(){
   document.querySelectorAll("[data-t]").forEach(el => { const v = ruta(D, el.dataset.t); el.textContent = v == null ? "" : v; });
   const logo = `${esc(D.marca.logo)}<small>${esc(D.marca.logoSub)}</small>`;
   $("#logo").innerHTML = logo; $("#logoPie").innerHTML = logo;
+  const pr = D.promo || {}, ci = D.cierre || {};
+  $("#promo").hidden = pr.activo === false; $("#cierre").hidden = ci.activo === false;
+  if(pr.foto) $("#promoFoto").src = pr.foto;
 
   /* Barra de anuncio */
   const frases = (D.anuncio.frases || []).filter(Boolean);
@@ -947,6 +1038,8 @@ if(PREVIA){
     [".pack", "packs", "Pack", el => ({ ficha: +el.dataset.i + 1 })],
     [".paso", "comprar", "Paso para comprar", el => ({ ficha: idx(el, ".paso") + 1 })],
     ["#listaFaq details", "faq", "Pregunta frecuente", el => ({ ficha: idx(el, "#listaFaq details") + 1 })],
+    ["#promo", "promo", "Banner de oferta", () => ({ ficha: 1 })],
+    ["#cierre", "promo", "Llamado final", () => ({ ficha: 2 })],
     [".beneficio", "anuncio", "Beneficio", el => ({ ficha: idx(el, ".beneficio") + 1 })],
     [".anuncio", "anuncio", "Barra de anuncios", () => ({ ficha: 0 })],
     [".beneficios", "anuncio", "Beneficios", () => ({ ficha: 1 })],
