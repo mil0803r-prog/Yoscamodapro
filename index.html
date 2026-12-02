@@ -1399,13 +1399,14 @@ const puedeTienda=()=>!!(FB_USER&&String(FB_USER.email||'').toLowerCase()===TIEN
 let ACC={rol:'',permisos:{},duenio:''},accUnsub=[];
 const SEC_NOM={dash:'Dashboard',calc:'Calculadora',ped:'Pedidos',wa:'WhatsApp',inv:'Inventario',gas:'Gastos',proy:'Proyección'};
 /* Herramientas nuevas: cada mejora se activa por correo en «Equipo y permisos». Para añadir una: sumarla aquí y en server/permisos.mjs */
-const HERRAMIENTAS={integ:['Integraciones','Conectar ChatGPT/Claude con tu inicio de sesión, claves, pedidos entrantes y avisos. Exige base propia.',true],ped_ia:['Pedidos con IA','Pegar texto, dictar por voz, leer capturas y comprobantes de pago, clientes recurrentes y «Crear pedido desde este chat».',false]};
+const HERRAMIENTAS={integ:['Integraciones','Conectar ChatGPT/Claude con tu inicio de sesión, claves, pedidos entrantes y avisos. Exige base propia.',true],editor_tienda:['Editor de tienda','Editar la tienda tocando la vista previa: al tocar una parte se abre su sección y se resalta, con guía y diseño renovado para celular y PC. Incluye el selector de tema (Rose nuevo o Clásico) y el banner de oferta editable. Ven solo el Editor; el dominio y la nube siguen siendo solo tuyos.',false],ped_ia:['Pedidos con IA','Pegar texto, dictar por voz, leer capturas y comprobantes de pago, clientes recurrentes y «Crear pedido desde este chat».',false]};
 const puedeHerr=k=>{if(puedeTienda())return true;const h=HERRAMIENTAS[k];return !!(h&&FB_MODE&&FB_USER&&FB_USER.emailVerified&&ACC.rol==='miembro'&&ACC.permisos&&ACC.permisos[k]==='editar'&&(!h[2]||ACC.propio))};
 const datosUid=()=>ACC.rol==='miembro'?ACC.duenio:FB_USER.uid;
 const nivelSec=t=>{
   if(!FB_MODE||!FB_USER||ACC.rol==='admin'||puedeTienda())return 'editar';
   if(t==='integ')return puedeHerr('integ')?'editar':'no';
   if(t==='set')return ACC.propio?'editar':'ver';
+  if(t==='tienda'&&puedeHerr('editor_tienda'))return 'editar';
   if(t==='tienda'||t==='equipo')return 'no';
   const v=ACC.permisos&&ACC.permisos[t];return v==='ver'||v==='editar'?v:'no';
 };
@@ -1413,6 +1414,7 @@ const esMiembro=()=>FB_MODE&&ACC.rol==='miembro'&&!ACC.propio;   // con base pro
 function pestanas(){
   let t=TABS.filter(x=>nivelSec(x[0])!=='no');
   if(puedeTienda()){const n=(ui.eqSol||[]).length;t=[...t,['tienda','Tienda','store'],['equipo','Equipo'+(n?' ('+n+')':'')+(herrNuevas().length?' 🆕':''),'users']]}
+  else if(puedeHerr('editor_tienda'))t=[...t,['tienda','Tienda','store']];
   if(puedeHerr('integ')){t.push(['integ','Integraciones','spark']);const ne=(ui.entrantes||[]).length;if(ne){const i=t.findIndex(x=>x[0]==='ped');if(i>=0)t[i]=[t[i][0],t[i][1]+' ('+ne+')',t[i][2]]}}
   return t;
 }
@@ -1467,8 +1469,20 @@ function tiUrl(){const t=tiCfg(),i=tiInfo(t.dominio);return i?'https://'+i.dom:'
 function tiConfigJs(){const n=tiNubeCfg();return '/* Conexión con la nube (Supabase). Estos datos son públicos: se pueden ver en la página. NO pongas aquí la clave service_role. */\nwindow.YOSCA_NUBE = {\n  url: '+JSON.stringify(n.url)+',\n  clave: '+JSON.stringify(n.clave)+',\n  tienda: '+JSON.stringify(n.tienda)+'\n};\n'}
 function tiGuardarLocal(){try{const n=tiNubeCfg();if(n.url&&n.clave)localStorage.setItem('yosca_tienda_nube',JSON.stringify(n));else localStorage.removeItem('yosca_tienda_nube')}catch(e){}}
 const tiCopiar=async(t)=>{try{await navigator.clipboard.writeText(t);toast('Copiado: '+t)}catch(e){toast('No se pudo copiar. Selecciónalo y cópialo a mano.')}};
-const TI_TABS=[['editor','Editor'],['dominio','Dominio'],['nube','Nube'],['ayuda','Ayuda']];
+const TI_TABS=[['disenos','Diseños'],['editor','Editor'],['dominio','Dominio'],['nube','Nube'],['ayuda','Ayuda']];
 
+/* Diseños de la tienda: para agregar uno nuevo, añade una fila aquí (y su estilo en tienda/index.html) */
+const DISENOS=[
+  {id:'rose',nombre:'Rose',nuevo:true,desc:'Rosa y vino: portada con círculo, banner de oferta y llamado final.'},
+  {id:'clasico',nombre:'Clásico',nuevo:false,desc:'El diseño anterior en tonos tierra.'}
+];
+function tiDisenos(){
+  $('#tiBody').innerHTML=`<div class="card" style="margin-top:12px"><h3>Diseños de la tienda</h3><p class="sub">Elige el aspecto de tu tienda. Se abre el Editor con el diseño aplicado; ahí toca <b>Guardar</b> para publicarlo. Aquí iremos agregando más diseños.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:12px">${DISENOS.map(d=>`<div class="card" style="padding:10px;margin:0">
+    <div style="height:260px;overflow:hidden;border-radius:12px;border:1px solid var(--bd,#e5e7eb);position:relative"><iframe src="tienda/index.html?vista=previa&tema=${d.id}" title="Vista de ${esc(d.nombre)}" loading="lazy" tabindex="-1" style="width:1000px;height:1100px;border:0;transform:scale(.23);transform-origin:0 0;pointer-events:none"></iframe></div>
+    <h4 style="margin:10px 0 2px">${esc(d.nombre)}${d.nuevo?' <span class="ti-chip ok" style="font-size:11px">Nuevo</span>':''}</h4><p class="hint" style="margin:0 0 8px">${esc(d.desc)}</p>
+    <button class="btn pri" type="button" data-disenoid="${d.id}" style="width:100%">Usar este diseño</button></div>`).join('')}</div></div>`;
+}
 function tiCabecera(){
   const t=tiCfg(),i=tiInfo(t.dominio),n=tiNubeCfg();
   const dom=i?(t.verificado?`<span class="ti-chip ok">Dominio: ${esc(i.dom)} ✓</span>`:`<span class="ti-chip warn">Dominio: ${esc(i.dom)} · sin verificar</span>`):'<span class="ti-chip">Dominio: sin configurar</span>';
@@ -1570,24 +1584,28 @@ function tiAyuda(){
   ${q('¿Cómo cambio algo y se ve en mi dominio?','Con la <b>nube conectada</b>: editas en la pestaña Editor → <b>Guardar cambios</b> y se ve al instante. Sin la nube: <b>Descargar datos.js</b>, reemplázalo en <code>tienda/datos.js</code> del repositorio y Vercel actualiza solo.')}
   ${q('Usé www y sin www, ¿cuál es el principal?','Los dos funcionan. En Vercel (Settings → Domains) puedes elegir que uno redirija al otro.')}
   ${q('¿Puedo usar un subdominio?','Sí, por ejemplo <b>tienda.tudominio.com</b>. Solo necesitas un registro CNAME; la pestaña Dominio te lo muestra.')}
-  ${q('¿Quién puede ver el editor?','El editor solo aparece en este panel con tu cuenta. El dominio de la tienda <b>no</b> sirve el editor.')}
+  ${q('¿Quién puede ver el editor?','El editor solo aparece en este panel con tu cuenta, y con los correos a los que des acceso en <b>Equipo → Herramientas nuevas → Editor de tienda</b> (ven solo el Editor). El dominio de la tienda <b>no</b> sirve el editor.')}
   ${q('Cambié de dominio','Escribe el nuevo en la pestaña Dominio, agrégalo en Vercel y borra el anterior desde Settings → Domains.')}</div>`;
 }
 function renderTienda(){
-  if(!puedeTienda())return;
-  const f=$('#tiendaFrame');if(f&&puedeTienda()&&!f.getAttribute('src'))f.setAttribute('src','tienda/editor.html');
+  const adm=puedeTienda();if(!adm&&!puedeHerr('editor_tienda'))return;
+  const f=$('#tiendaFrame');if(f&&!f.getAttribute('src'))f.setAttribute('src','tienda/editor.html');
+  /* Con el permiso «Editor de tienda» (sin ser administrador) solo se ve el Editor: nada de dominio, nube ni ayuda */
+  if(!adm){ui.tiTab='editor';$('#tiHead').innerHTML='';$('#tiBody').innerHTML='';$('#tiEditor').hidden=false;const v=$('#tiVer');if(v)v.href='tienda/index.html';return}
   if(!ui.tiTab)ui.tiTab='editor';
   const act=document.activeElement;if(act&&act.closest&&act.closest('#v-tienda')&&act.matches('input,textarea')&&$('#tiHead').innerHTML)return;
   tiCabecera();
   $('#tiEditor').hidden=ui.tiTab!=='editor';
   const v=$('#tiVer');if(v)v.href=tiUrl()||'tienda/index.html';
   if(ui.tiTab==='editor')$('#tiBody').innerHTML='';
+  else if(ui.tiTab==='disenos')tiDisenos();
   else if(ui.tiTab==='dominio')tiDominio();
   else if(ui.tiTab==='nube')tiNube();
   else tiAyuda();
 }
 document.addEventListener('click',e=>{
   const sg=e.target.closest('#v-tienda [data-ti]');if(sg){ui.tiTab=sg.dataset.ti;renderTienda();return}
+  const dz=e.target.closest('#v-tienda [data-disenoid]');if(dz){const f=$('#tiendaFrame');ui.tiTab='editor';renderTienda();setTimeout(()=>{try{f.contentWindow.postMessage({tipo:'yosca-tema',tema:dz.dataset.disenoid},'*')}catch(x){}},150);return}
   const cp=e.target.closest('#v-tienda [data-copia]');if(cp){tiCopiar(cp.dataset.copia);return}
   const id=e.target.id;
   if(id==='tiVerificar')tiVerificar();
